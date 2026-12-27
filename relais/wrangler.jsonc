@@ -1,8 +1,0 @@
-{
-  // Réglages lus par Cloudflare : l'IA et la base du compteur sont créées toutes seules.
-  "name": "build-my-crm-ia",
-  "main": "worker.js",
-  "compatibility_date": "2026-12-01",
-  "ai": { "binding": "AI" },
-  "d1_databases": [{ "binding": "DB", "database_name": "build-my-crm-textes" }]
-}

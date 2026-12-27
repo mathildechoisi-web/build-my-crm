@@ -1,0 +1,14 @@
+{
+  "name": "build-my-crm-ia",
+  "main": "worker.js",
+  "compatibility_date": "2025-10-08",
+  "observability": { "enabled": true },
+  "ai": { "binding": "AI" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "build-my-crm-textes",
+      "database_id": "00000000-0000-4000-8000-000000000000"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // Relais entre le site et l'IA de Cloudflare (Workers AI).
 // Réservé aux comptes du site dont l'adresse est confirmée, avec un nombre de textes limité par jour.
-// Liaisons (créées par wrangler.jsonc) : AI = Workers AI, DB = base D1 qui compte les textes.
+// Liaisons (créées par wrangler.json) : AI = Workers AI, DB = base D1 qui compte les textes.
 const SITES = ['https://mathildechoisi-web.github.io'];
 const PROJET = 'build-my-crm'; // projet Firebase des comptes
 const MODELE = '@cf/mistralai/mistral-small-3.1-24b-instruct';
