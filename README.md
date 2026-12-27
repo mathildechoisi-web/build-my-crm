@@ -1,4 +1,4 @@
-# Build My CRM
+# CRMyself
 
 Prototype d'un CRM à construire soi-même, par blocs, pour suivre une recherche de stage, d'alternance ou d'emploi.
 
