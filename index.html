@@ -38,6 +38,7 @@ nav button{display:flex;align-items:center;gap:12px;background:none;color:var(--
 nav button[aria-current=page]{background:var(--sel);color:var(--navy);font-weight:500}
 nav b{margin-left:auto;line-height:1.4;font-size:.75rem;background:var(--pinkbg);color:var(--pink);border-radius:99px;padding:1px 8px}
 svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#who{display:grid;gap:2px;margin-bottom:10px}#who button{width:100%;overflow-wrap:anywhere}#who small{text-align:center;padding:0 6px}dialog .pick button{border-color:var(--edge)}.warn button{background:var(--card)}.pw{position:relative;margin-top:5px}.pw input{padding-right:96px}.pw button{position:absolute;right:4px;bottom:4px;min-height:36px;padding:4px 10px;font-size:.875rem}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.txt h3{margin:16px 0 4px}.txt p+p{margin-top:8px}.txt li{list-style:disc;margin:4px 0 0 20px}.txt a{color:var(--navy)}.txt h2:focus{outline:none}.legal{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:28px}.legal button{color:var(--mute);font-size:.875rem;font-weight:400;padding:8px 0;text-decoration:underline}.tick{display:flex;gap:10px;align-items:flex-start;font-weight:400}.tick input{width:22px;min-height:22px;height:22px;flex:none;margin:0;accent-color:var(--fill)}
 #addfn{margin-top:auto;display:flex;gap:10px;align-items:center;justify-content:center}
 main{max-width:1060px;width:100%;margin:0 auto;padding:30px clamp(16px,3vw,40px) 60px}
 .head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
@@ -116,7 +117,7 @@ dialog h2{margin:0 0 16px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14p
 .done{text-decoration:line-through;color:var(--mute)}.list input[type=checkbox]:not(.sw){width:22px;min-height:22px;accent-color:var(--fill)}
 .meter{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:10px}.meter i{display:block;height:100%;background:var(--fill)}
 @media(max-width:860px){#build{height:auto}.work{grid-template-columns:minmax(0,1fr)}.cats{grid-auto-flow:column}#pal{max-height:320px}.mock{grid-template-columns:minmax(0,1fr)}#app{display:block}main{padding:22px 16px 120px}
-aside{position:fixed;inset:auto 0 0;top:auto;height:auto;margin:0;border-radius:0;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}aside strong,#addfn{display:none}
+aside{position:fixed;inset:auto 0 0;top:auto;height:auto;margin:0;border-radius:0;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}aside strong,#addfn,#who{display:none}
 nav{grid-template-columns:repeat(4,1fr)}nav button{flex-direction:column;gap:2px;font-size:.75rem;padding:6px 2px;position:relative}nav b{position:absolute;top:2px;left:calc(50% + 8px);font-size:.75rem;padding:0 6px}
 .two{grid-template-columns:minmax(0,1fr)}#toast{bottom:90px}}
 @media(max-width:560px){.list li{gap:8px;padding:0 14px}.list .st{width:124px;padding:8px}.g2{grid-template-columns:1fr}.paper .ln{display:block}}
@@ -129,7 +130,7 @@ mq.addEventListener('change',put);new MutationObserver(put).observe(R,{attribute
 window.look={get:()=>pick,set:v=>{pick=v;try{localStorage.setItem('bmc-theme',v)}catch{}put()}}}
 </script></head><body>
 <section id="start" hidden></section>
-<div id="app" hidden><aside><strong id="brand"></strong><nav id="nav" aria-label="Menu"></nav><button id="addfn" data-open></button></aside><main id="main"></main></div>
+<div id="app" hidden><aside><strong id="brand"></strong><nav id="nav" aria-label="Menu"></nav><button id="addfn" data-open></button><div id="who" style="margin:10px 0 0"></div></aside><main id="main"></main></div>
 <section id="build" hidden></section><dialog id="dlg" aria-labelledby="dt"></dialog><dialog id="tour" aria-labelledby="tt" aria-describedby="tp"></dialog><div id="toast" role="status"></div>
 <script>
 {
@@ -175,9 +176,12 @@ const fresh=()=>({ready:false,step:0,goal:'stage',blocks:TPL(),draft:null,made:f
  jobs:[{id:1,co:'Studio Maréva',role:'Assistanat marketing',st:1,sent:day(-10)},{id:2,co:'Boréal Énergie',role:'Chargé·e de communication',st:1,sent:day(-3)},{id:3,co:'Maison Lunel',role:'Community management',st:2,sent:day(-9),meet:day(3),offer:OFFER},{id:4,co:'Nordis Santé',role:'Gestion de projet',st:0}],
  cos:CO.slice(0,4).map((c,i)=>({id:20+i,n:c[0],s:c[1],v:c[2],t:c[3]})),tasks:[{id:40,t:'Mettre à jour mon profil en ligne',ok:true},{id:41,t:'Préparer mes questions pour l\'entretien',ok:false}],people:[{id:30,n:'Inès Caradec',co:'Maison Lunel',r:'Recrutement'},{id:31,n:'Hugo Delmas',co:'Boréal Énergie',r:'Ancien de la formation'}]});
 const KEY='bmc-2';let S=fresh(),G={},drag=null,q='',mon=0,B={page:'jour',tab:{crm:'candidatures',documents:'cv'},sel:null,u:[],r:[],last:''};
-const load=()=>{try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.jobs){S={...S,...o};if(o.fn&&!o.blocks){S.blocks=Object.keys(BL).filter(k=>o.fn.includes(k)).map(k=>mk(k));S.made=!!o.ready;delete S.fn}S.step=Math.min(S.step,1);S.blocks=S.blocks.filter(b=>BL[b.k]);[...S.blocks,...(S.draft||[])].forEach(b=>{if(b.k=='message'&&b.n=='Message type')b.n=BL.message[1]});if(typeof S.out.message=='string'){const m=S.out.message.match(/^\s*Objet\s*:\s*(.+)\n+/);S.mails.push({id:S.n++,job:'',kind:'Autre mail',obj:m?m[1]:'',txt:m?S.out.message.slice(m[0].length):S.out.message,f:{},ai:1,ed:1});delete S.out.message}if(S.page=='builder'&&!S.draft)S.page='jour';return}
+const adopt=o=>{S={...fresh(),...o};if(o.fn&&!o.blocks){S.blocks=Object.keys(BL).filter(k=>o.fn.includes(k)).map(k=>mk(k));S.made=!!o.ready;delete S.fn}S.step=Math.min(S.step,1);S.blocks=S.blocks.filter(b=>BL[b.k]);[...S.blocks,...(S.draft||[])].forEach(b=>{if(b.k=='message'&&b.n=='Message type')b.n=BL.message[1]});if(typeof S.out.message=='string'){const m=S.out.message.match(/^\s*Objet\s*:\s*(.+)\n+/);S.mails.push({id:S.n++,job:'',kind:'Autre mail',obj:m?m[1]:'',txt:m?S.out.message.slice(m[0].length):S.out.message,f:{},ai:1,ed:1});delete S.out.message}if(S.page=='builder'&&!S.draft)S.page='jour'};
+const load=()=>{try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.jobs)return adopt(o);
  const v=JSON.parse(localStorage.getItem('bmc-proto-1'));if(v?.jobs){v.jobs.filter(j=>j.id>=100).forEach(j=>{S.jobs.push({id:S.n++,co:j.co,role:j.role,st:j.st,sent:j.st?j.last:''});addCo(j.co)});(v.people||[]).filter(p=>p.id>=100).forEach(p=>S.people.push({id:S.n++,n:p.t,co:p.d,r:''}))}}catch{}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}cloud()};
+/* compte (voir plus bas) : U = personne connectée, M = état de la copie en ligne */
+let U=null,M={},state='ok',last='',hold=false,timer=0;
 const inB=()=>S.page=='builder',L=()=>inB()?S.draft:S.blocks,has=k=>L().some(b=>b.k==k),bk=k=>L().find(b=>b.k==k),zone=z=>L().filter(b=>b.at==z),val=k=>bk(k)?.v??BL[k][4][1],col=k=>CAT[BL[k][0]][1];
 const goB=k=>{const b=S.blocks.find(b=>b.k==k);if(!b)return;if(b.at=='menu')S.page='b-'+k;else{S.page=b.at;if(b.at!='jour')S.tab[b.at]=k}};
 const addCo=(n,x={})=>{if(n&&!S.cos.some(c=>c.n.toLowerCase()==n.toLowerCase()))S.cos.push({id:S.n++,n,s:'',v:'',t:'',...x})};
@@ -190,9 +194,9 @@ const head=(t,b='',s='')=>`<div class="head"><div><h1>${t}</h1>${s?`<p class="mu
 
 /* création en 3 questions */
 function start(){const n=S.step,bar=`<div class="steps" role="img" aria-label="Question ${n+1} sur 2">${[0,1].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
- $('start').innerHTML='<strong>Build My CRM</strong><div style="height:18px"></div>'+bar+(n==0?`<h1>Quel CRM voulez-vous construire ?</h1><p class="mute">Vous pourrez tout modifier ensuite.</p><div class="pick"><button data-model id="m0"><span><strong>Recherche d'emploi</strong><small>Stage, alternance ou emploi</small></span></button><div class="soon"><span>Freelance</span><span>Bientôt</span></div><div class="soon"><span>Artisan</span><span>Bientôt</span></div></div>`
+ $('start').innerHTML=`<div class="top"><strong>Build My CRM</strong>${!COMPTES?'':U?`<span class="mute">${esc(U.mail)}</span>`:'<button data-acc="in" id="ain">J\'ai déjà un compte</button>'}</div><div style="height:18px"></div>`+bar+(n==0?`<h1>Quel CRM voulez-vous construire ?</h1><p class="mute">Vous pourrez tout modifier ensuite.</p><div class="pick"><button data-model id="m0"><span><strong>Recherche d'emploi</strong><small>Stage, alternance ou emploi</small></span></button><div class="soon"><span>Freelance</span><span>Bientôt</span></div><div class="soon"><span>Artisan</span><span>Bientôt</span></div></div>`
  :n==1?`<h1>Que cherchez-vous ?</h1><p class="mute">Le CRM est le même, seuls les textes s'adaptent.</p><div class="pick">${[['stage','Un stage'],['alternance','Une alternance'],['emploi','Un emploi']].map(([k,t])=>`<button data-goal="${k}" id="g-${k}">${t}</button>`).join('')}</div><button data-back class="bare" id="bk">Retour</button>`
- :'')}
+ :'')+legalLinks()}
 
 /* pages */
 const jobrow=j=>`<li><button class="open" id="j-${j.id}" data-job="${j.id}">${esc(j.co)}<small>${esc(j.role)}</small></button><select class="st" id="s-${j.id}" data-st="${j.id}" aria-label="Étape, ${esc(j.co)}">${opt(ST.map((s,i)=>[i,s]),j.st)}</select></li>`;
@@ -201,7 +205,7 @@ const V={
 jour(){const m=meets(),t=S.jobs.filter(j=>j.st==0);
  const l=[...m.map(j=>`<li><button class="open" data-job="${j.id}" id="d-${j.id}">Préparer l'entretien avec ${esc(j.co)}<small>${since(j.meet)==0?'Aujourd\'hui':'Le '+fr(j.meet)}</small></button></li>`),...t.map(j=>`<li><button class="open" data-job="${j.id}" id="d-${j.id}">Postuler chez ${esc(j.co)}<small>${esc(j.role)}</small></button></li>`)];
  return `<h2>À faire</h2>`+(l.length?`<ul class="list">${l.join('')}</ul>`:empty('Rien à faire pour le moment.'))},
-reglages(){return `<div class="card form" style="max-width:560px"><label for="nm">Nom du CRM<input id="nm" maxlength="40" value="${esc(S.name)}"></label><label for="gl">Je cherche<select id="gl">${opt(Object.entries(WHAT),S.goal)}</select></label></div><h2 id="lk">Apparence</h2><div class="tabs" role="group" aria-labelledby="lk">${[['light','Clair'],['dark','Sombre'],['auto','Comme mon appareil']].map(([k,t])=>`<button data-look="${k}" id="lk-${k}" aria-pressed="${look.get()==k}">${t}</button>`).join('')}</div><h2>Fonctionnalités</h2><div class="card form" style="max-width:560px"><p>${S.blocks.length} bloc${S.blocks.length>1?'s':''} dans votre CRM. Vos données restent si vous retirez un bloc.</p><div><button class="go" data-open id="op">Ajouter des fonctionnalités</button></div></div><h2>Prototype</h2><div class="card form" style="max-width:560px"><p>Les entreprises et les personnes d'exemple sont fictives. Ce que vous saisissez reste dans ce navigateur.</p><div class="row"><button data-tour id="tr">Revoir le tutoriel</button><button data-again id="ag">Revoir la création</button><button data-wipe id="wp">Effacer mes essais</button></div></div>`}};
+reglages(){return account()+`${COMPTES?'<h2>Mon CRM</h2>':''}<div class="card form" style="max-width:560px"><label for="nm">Nom du CRM<input id="nm" maxlength="40" value="${esc(S.name)}"></label><label for="gl">Je cherche<select id="gl">${opt(Object.entries(WHAT),S.goal)}</select></label></div><h2 id="lk">Apparence</h2><div class="tabs" role="group" aria-labelledby="lk">${[['light','Clair'],['dark','Sombre'],['auto','Comme mon appareil']].map(([k,t])=>`<button data-look="${k}" id="lk-${k}" aria-pressed="${look.get()==k}">${t}</button>`).join('')}</div><h2>Fonctionnalités</h2><div class="card form" style="max-width:560px"><p>${S.blocks.length} bloc${S.blocks.length>1?'s':''} dans votre CRM. Vos données restent si vous retirez un bloc.</p><div><button class="go" data-open id="op">Ajouter des fonctionnalités</button></div></div><h2>Prototype</h2><div class="card form" style="max-width:560px"><p>Les entreprises et les personnes d'exemple sont fictives. ${U?'Ce que vous saisissez est enregistré dans votre compte et dans ce navigateur.':'Ce que vous saisissez reste dans ce navigateur.'}</p><div class="row"><button data-tour id="tr">Revoir le tutoriel</button><button data-again id="ag">Revoir la création</button><button data-wipe id="wp">${U?'Vider mon CRM':'Effacer mes essais'}</button></div></div>`+legalLinks()}};
 const tabl=p=>[...(p=='crm'?[['candidatures','Candidatures'],['entreprises','Entreprises']]:[]),...zone(p).map(b=>[b.k,esc(b.n)])];
 const cur=(p,o)=>{const T=tabl(p);if(!T.some(t=>t[0]==o.tab[p]))o.tab[p]=T[0]?.[0];return o.tab[p]};
 const ADD={candidatures:['job','Ajouter une candidature'],entreprises:['co','Ajouter une entreprise'],contacts:['person','Ajouter un contact']};
@@ -382,7 +386,7 @@ function sheet(t,id){const x=(t=='job'?S.jobs:t=='co'?S.cos:S.people).find(x=>x.
  :t=='co'?F('e-n','Nom',x.n)+F('e-s','Secteur (facultatif)',x.s)+F('e-v','Ville (facultatif)',x.v):F('e-n','Nom',x.n)+F('e-r','Rôle (facultatif)',x.r)+F('e-c','Entreprise (facultatif)',x.co);
  $('dlg').innerHTML=`<form class="form" data-sheet="${t}" data-id="${x.id||''}" novalidate><h2 id="dt">${x.id?esc(x.co&&t=='job'?x.co:x.n):(t=='co'?'Nouvelle ':t=='job'?'Nouvelle ':'Nouveau ')+T}</h2>${f}${x.id&&t=='job'&&(has('cv')||has('lettre')||has('message'))?`<div class="row">${has('message')?`<button type="button" data-prep="message:${x.id}">Écrire un mail</button>`:''}${has('cv')?`<button type="button" data-prep="cv:${x.id}">Préparer le CV</button>`:''}${has('lettre')?`<button type="button" data-prep="lettre:${x.id}">Préparer la lettre</button>`:''}</div>`:''}<div class="row end">${x.id?`<button type="button" class="bare" data-del="${t}:${x.id}">Supprimer</button>`:'<span></span>'}<span class="row"><button type="button" data-close>Annuler</button><button class="go">Enregistrer</button></span></div></form>`;if(!$('dlg').open)$('dlg').showModal()}
 const bad=(id,m)=>{const e=$(id+'-e');e.textContent=m;e.hidden=!m;$(id).toggleAttribute('aria-invalid',!!m);if(m){$(id).setAttribute('aria-invalid','true');$(id).setAttribute('aria-describedby',id+'-e')}return!m};
-const REQ={'e-co':'Indiquez le nom de l\'entreprise.','e-n':'Indiquez un nom.',offer:'Collez le texte de l\'offre.',cv:'Collez le texte de votre CV.'};
+const REQ={'e-co':'Indiquez le nom de l\'entreprise.','e-n':'Indiquez un nom.',offer:'Collez le texte de l\'offre.',cv:'Collez le texte de votre CV.','a-mail':'Indiquez votre adresse mail.','a-pass':'Indiquez votre mot de passe.'};
 const check=ids=>{const w=ids.filter(i=>$(i)&&!bad(i,$(i).value.trim()?'':REQ[i]));if(w[0])$(w[0]).focus();return!w.length};
 
 function draw(){save();const f=document.activeElement?.id,b=S.ready&&inB(),a=S.ready&&!b;$('start').hidden=S.ready;$('build').hidden=!b;$('app').hidden=!a;
@@ -390,11 +394,11 @@ function draw(){save();const f=document.activeElement?.id,b=S.ready&&inB(),a=S.r
  if(!S.ready)start();else if(b){fixB();build()}else{if(S.page.startsWith('b-')?bk(S.page.slice(2))?.at!='menu':!PG[S.page])S.page='jour';
  $('brand').textContent=S.name||'Mon CRM';const n=due().length+meets().length,M=[...['jour','crm','documents'].filter(k=>k!='documents'||zone(k).length).map(k=>[k,...PG[k]]),...zone('menu').map(b=>['b-'+b.k,esc(b.n),'bloc']),['reglages',...PG.reglages]];
  $('nav').innerHTML=M.map(([k,t,i])=>`<button id="n-${k}" data-go="${k}" ${S.page==k?'aria-current="page"':''}>${ic(i)}<span>${t}</span>${k=='jour'&&n?`<b aria-label="${n} à faire">${n}</b>`:''}</button>`).join('');
- $('addfn').innerHTML=ic('plus')+'Ajouter des fonctionnalités';$('main').innerHTML=page()}
+ $('addfn').innerHTML=ic('plus')+'Ajouter des fonctionnalités';$('who').innerHTML=!COMPTES?'':U?`<small>${esc(U.mail)}</small><small data-sync>${NOTE[state]}</small>`:'<button class="go" data-acc="up" id="aup">Enregistrer dans un compte</button><button class="bare" data-acc="in" id="ain2">Se connecter</button>';$('main').innerHTML=page()}
  if(f&&$(f)&&document.activeElement!=$(f)){$(f).focus({preventScroll:true});if(f=='q')$(f).setSelectionRange(q.length,q.length)}tour()}
 const pickJob=id=>{S.job=String(id);const j=S.jobs.find(j=>j.id==id);if(j)S.offer=j.offer||''};
 const setSt=(j,st)=>{j.st=+st;if(st>0&&!j.sent)j.sent=day();if(st>0)j.first=j.first||j.sent};
-const A0=Object.fromEntries('model goal back go view new job co person close rel relmsg prep del take clear mail aimail newmail mcopy mopen mdone medit mprev mdel tour demo stop word copy again wipe open leave quit apply undo redo cat see put mv out mon deltask look takeco dir'.split(' ').map(k=>[k,1]));
+const A0=Object.fromEntries('model goal back go view new job co person close rel relmsg prep del take clear mail aimail newmail mcopy mopen mdone medit mprev mdel tour demo stop word copy again wipe open leave quit apply undo redo cat see put mv out mon deltask look takeco dir acc pwsee legal logout adel adown averif keep'.split(' ').map(k=>[k,1]));
 document.addEventListener('click',e=>{const sec=e.target.closest('.bk');if(sec){see(sec.dataset.b);return draw()}const b=e.target.closest('button');if(!b)return;const d=b.dataset,k=['bgo','btab'].find(x=>x in d)||Object.keys(d).find(x=>x in A0);
  const A={model(){S.step=1},goal(){S.goal=d.goal;S.ready=true;openB()},back(){S.step--},open(){openB();window.scrollTo(0,0)},
  leave(){if(S.made&&dirty()){$('dlg').innerHTML='<h2 id="dt">Appliquer vos changements ?</h2><p>La maquette contient des changements que votre CRM n\'a pas encore.</p><div class="row end" style="margin-top:20px"><button data-quit>Quitter sans appliquer</button><button class="go" data-apply>Appliquer à mon CRM</button></div>';$('dlg').showModal();return 1}leaveB()},quit(){$('dlg').close();leaveB()},
@@ -419,7 +423,8 @@ document.addEventListener('click',e=>{const sec=e.target.closest('.bk');if(sec){
  take(){const c=CO[d.take];addCo(c[0],{s:c[1],v:c[2],t:c[3]});toast(c[0]+' est dans vos entreprises.')},clear(){S.find={s:'',v:'',t:'',c:''}},
  demo(){S.out[d.demo]=structuredClone(DEMO[d.demo])},stop(){G[d.stop]?.ac.abort();G[d.stop]=null},word(){word(d.word);return 1},
  copy(){navigator.clipboard?.writeText(S.out[d.copy]).then(()=>toast('Texte copié.'),()=>{$('txt').select();toast('Copie bloquée. Le texte est sélectionné, copiez-le au clavier.')});return 1},
- again(){S.ready=false;S.step=0;S.page='jour'},wipe(){if(!d.sure){d.sure=1;b.textContent='Confirmer l\'effacement';return 1}S=fresh();q=''}};
+ acc(){accForm(d.acc);return 1},pwsee(){const i=$('a-pass'),s=i.type=='password';i.type=s?'text':'password';b.textContent=s?'Masquer':'Afficher';return 1},legal(){legal(d.legal,d.from);return 1},logout(){logout(d.logout);return 1},adel(){delForm();return 1},adown(){download();return 1},averif(){verify(b);return 1},keep(){keep(d.keep);return 1},
+  again(){S.ready=false;S.step=0;S.page='jour'},wipe(){if(!d.sure){d.sure=1;b.textContent=U?'Confirmer : tout effacer, compte compris':'Confirmer l\'effacement';return 1}S=fresh();q=''}};
  if(A[k]&&!A[k]())draw()});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.ok){S.tasks.find(x=>x.id==d.ok).ok=t.checked;draw()}else if(t.id=='bz'){place(B.sel,t.value);draw()}else if(t.id=='bv'){const x=S.draft.find(b=>b.k==B.sel),o=BL[x.k][4],v=Math.min(o[3],Math.max(o[2],Math.round(+t.value)||o[1]));if(v!=x.v){push();x.v=v}draw()}else if(t.id=='bn'){const x=S.draft.find(b=>b.k==B.sel);if(!x.n.trim()){x.n=BL[x.k][1];draw()}}else if(d.st){setSt(S.jobs.find(j=>j.id==d.st),t.value);draw()}else if(d.d&&t.tagName=='SELECT'){S.dir[d.d]=t.value;$('dir-e').hidden=true;save()}else if(d.f){S.find[d.f]=t.value;draw()}else if(t.id=='job'){pickJob(t.value);draw()}else if(t.id=='gl'){S.goal=t.value;save()}});
 document.addEventListener('input',e=>{const t=e.target,i=t.id;if(t.getAttribute('aria-invalid'))bad(i,'');
@@ -428,11 +433,12 @@ document.addEventListener('input',e=>{const t=e.target,i=t.id;if(t.getAttribute(
  else if(i=='mto'||i=='mo'||i=='mt'){const m=mailOf();m[{mto:'to',mo:'obj',mt:'txt'}[i]]=t.value;m.ed=1;save()}
  else if(t.dataset.p){const p=t.dataset.p.split('.'),l=p.pop();p.reduce((o,k)=>o[k],S.out.cv)[l]=t.textContent;save()}});
 document.addEventListener('compositionend',e=>{if(e.target.id=='q')draw()});
-document.addEventListener('focusout',e=>{const i=e.target.id;if(REQ[i]&&!e.target.value.trim()&&!e.relatedTarget?.matches?.('[data-close]'))bad(i,REQ[i])});
+document.addEventListener('focusout',e=>{const i=e.target.id;if(REQ[i]&&!e.target.value.trim()&&!e.relatedTarget?.matches?.('[data-close],[data-acc],[data-legal]'))bad(i,REQ[i])});
 document.addEventListener('keydown',e=>{if(e.target.dataset?.p&&e.key=='Enter'){e.preventDefault();e.target.blur()}if(e.target.dataset?.h&&e.key=='Enter'){e.preventDefault();const x=firstMiss();x?x.focus():$('mc').focus()}});
 document.addEventListener('paste',e=>{if(e.target.closest?.('[data-p],[data-h]')){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain').replace(/\s+/g,' '))}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=f.dataset,v=i=>$(i).value.trim();if(d.gen){if(check(['offer','cv'])&&!G[d.gen]?.busy)gen(d.gen);return}
  if(f.id=='dir'){const F=S.dir;if(!F.s&&!F.d&&!F.t&&F.q.trim().length<3){$('dir-e').textContent='Choisissez au moins un critère, ou écrivez 3 lettres du nom.';$('dir-e').hidden=false;$('ds').focus()}else if(!R?.busy)dir(1);return}
+ if('acc' in d){auth(d.acc,f);return}
  if('nm' in d){S.mail=newMail(v('nk'),v('nj2')).id;$('dlg').close();draw();firstMiss()?.focus();return}
  if('task' in d){const t=v('tk');if(t){S.tasks.push({id:S.n++,t,ok:false});draw()}$('tk').focus();return}
  const t=d.sheet;if(!check([t=='job'?'e-co':'e-n']))return;const K={job:'jobs',co:'cos',person:'people'}[t];let x=S[K].find(x=>x.id==d.id);if(!x){x={id:S.n++};S[K].push(x)}
@@ -448,7 +454,126 @@ document.addEventListener('dragover',e=>{const c=target(e.target);over();if(c){e
 document.addEventListener('drop',e=>{const c=target(e.target);if(!c)return;e.preventDefault();const g=drag;endDrag();if(g.job)setSt(S.jobs.find(j=>j.id==g.job),c.dataset.col);else if(c.dataset.into)place(g.k,c.dataset.into);else place(g.k,c.dataset.at,+c.dataset.i);draw()});
 document.addEventListener('dragend',endDrag);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>{const f=$('dlg').open&&$('dlg').querySelector('form[data-sheet]');return{S,q,f:f&&{t:f.dataset.sheet,id:f.dataset.id,v:[...f.querySelectorAll('[id^=e-]:not(.err)')].map(x=>[x.id,x.value])}}});
-const boot=d=>{load();if(d?.S)S=d.S;q=d?.q||'';draw();if(d?.f){sheet(d.f.t,d.f.id);d.f.v.forEach(([i,v])=>{if($(i))$(i).value=v})}};
+/* ---------- compte : connexion et copie du CRM en ligne (Firebase, sans bibliothèque) ----------
+   La clé est publique : ce sont les règles Firestore (firestore.rules) qui protègent les données. */
+const FB={key:'AIzaSyBpXM4SfgWRP9Jcq2XCONi31I1ScQKFqCo',db:'https://firestore.googleapis.com/v1/projects/build-my-crm/databases/(default)/documents/crm/'};
+/* affichés dans les pages légales, à remplir avant la mise en ligne */
+const EDITEUR='',CONTACT='',MAJ='27 décembre 2026';let kept='';
+/* tant que le nom et le contact manquent, les comptes n'apparaissent qu'avec le lien d'essai (…/?essai) */
+const COMPTES=LIVE&&(!!(EDITEUR&&CONTACT)||(()=>{try{if(new URLSearchParams(location.search).has('essai'))localStorage.setItem('bmc-essai','1');return localStorage.getItem('bmc-essai')=='1'}catch{return false}})());
+const NOTE={ok:'Enregistré dans votre compte',wait:'Enregistrement…',off:'Pas de connexion. Vos changements sont gardés ici.',pick:'Deux versions : choix à faire',big:'CRM trop volumineux pour le compte'};
+const setState=s=>{state=s;document.querySelectorAll('[data-sync]').forEach(x=>x.textContent=NOTE[s])};
+const store=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch{}},stored=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const saveM=()=>store('bmc-sync',M);
+/* ce qui part en ligne : le CRM, sans la position à l'écran ni la maquette en cours */
+const LOCAL=['page','tab','view','draft','step','mail','dir','find','busy'],pack=()=>JSON.stringify(S,(k,v)=>LOCAL.includes(k)?undefined:v);
+const call=async(url,o={})=>{let r;try{r=await fetch(url,{signal:AbortSignal.timeout(20000),...o})}catch{throw{net:1}}const j=await r.json().catch(()=>({}));if(!r.ok)throw{status:r.status,code:String(j.error?.message||'').split(' ')[0],err:j.error?.status};return j};
+const idp=(m,b)=>call(`https://identitytoolkit.googleapis.com/v1/accounts:${m}?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-Locale':'fr'},body:JSON.stringify(b)});
+const backTo=()=>location.protocol=='https:'?{continueUrl:location.origin+location.pathname}:{};
+let tok='',exp=0,refreshing=null;
+const setU=(r,mail)=>{U={id:r.localId,mail:r.email||mail,rt:r.refreshToken};tok=r.idToken;exp=Date.now()+r.expiresIn*1000;store('bmc-session',U)};
+const token=()=>tok&&exp-Date.now()>60000?Promise.resolve(tok):refreshing??=(async()=>{try{
+ const u=U,r=await call('https://securetoken.googleapis.com/v1/token?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(u.rt)});
+ if(U!=u)throw{gone:1};u.rt=r.refresh_token;tok=r.id_token;exp=Date.now()+r.expires_in*1000;store('bmc-session',u);return tok}
+ catch(e){if(/TOKEN_EXPIRED|USER_NOT_FOUND|USER_DISABLED|INVALID_REFRESH_TOKEN/.test(e?.code)){drop();draw();toast('Votre session est terminée. Reconnectez-vous.');throw{gone:1}}throw e}finally{refreshing=null}})();
+const drop=()=>{U=null;tok='';exp=0;hold=false;clearTimeout(timer);timer=0;store('bmc-session')};
+const doc1=async(q='',o={})=>{const u=U,t=await token();if(U!=u)throw{gone:1};return call(FB.db+u.id+q,{...o,headers:{Authorization:'Bearer '+t,...(o.body?{'Content-Type':'application/json'}:{})}})};
+
+/* envoi : une seconde et demie après le dernier changement */
+function cloud(){if(!U)return;if(hold)return;const p=pack();if(p==last)return;last=p;M.dirty=1;saveM();setState('wait');clearTimeout(timer);timer=setTimeout(send,1500)}
+let sending=null;
+const send=()=>{clearTimeout(timer);timer=0;return sending??=(async()=>{const u=U,p=pack();
+ try{if(!u||hold)return false;setState('wait');if(new Blob([p]).size>9e5){setState('big');return false}
+  const r=await doc1(M.rev?'?currentDocument.updateTime='+encodeURIComponent(M.rev):'?currentDocument.exists=false',{method:'PATCH',body:JSON.stringify({fields:{data:{stringValue:p}}})});
+  if(U!=u)return false;M.rev=r.updateTime;last=p;if(pack()==p){M.dirty=0;setState('ok')}saveM();return true}
+ catch(e){if(e?.gone||U!=u)return false;if(e.status==409||e.err=='FAILED_PRECONDITION'||e.err=='NOT_FOUND'){setTimeout(pull,0);return false}setState('off');timer=setTimeout(send,60000);return false}
+ finally{sending=null;if(U==u&&u&&M.dirty&&!hold&&!timer&&pack()!=p)timer=setTimeout(send,1500)}})()};
+
+/* lecture : à l'ouverture, à la connexion et au retour sur la page */
+let other=null,pulling=false,checked=0;
+async function pull(){if(!U||pulling||other)return;pulling=true;checked=Date.now();const u=U;
+ try{let r=null;try{r=await doc1()}catch(e){if(e?.status!=404)throw e}
+  if(U!=u)return;
+  if(!r&&M.rev){/* fiche disparue : le compte a peut-être été supprimé sur un autre appareil */try{await idp('lookup',{idToken:await token()})}catch(e){if(/USER_NOT_FOUND|INVALID_ID_TOKEN|TOKEN_EXPIRED/.test(e?.code)){leave2();toast('Ce compte n\'existe plus. Vous êtes déconnecté·e.');return}throw e}}
+  if(!r){M.rev='';M.dirty=1;hold=false;last='';await send();return}
+  if(r.updateTime==M.rev){hold=false;if(M.dirty)await send();else{last=last||pack();setState('ok');cloud()}return}
+  const o=JSON.parse(r.fields.data.stringValue);
+  if(!M.dirty||!S.made||r.fields.data.stringValue==pack())return take2(o,r.updateTime);
+  hold=true;other={o,rev:r.updateTime};setState('pick');choose()}
+ catch(e){if(U==u&&!e?.gone){setState('off');clearTimeout(timer);timer=setTimeout(pull,30000)}}
+ finally{pulling=false}}
+function take2(o,rev){const p=S.page;adopt(o);if(p!='builder')S.page=p;M={uid:U.id,rev,dirty:0};other=null;hold=false;last=pack();saveM();setState('ok');draw()}
+function choose(){if(!other||$('dlg').open)return;const n=x=>`${esc(x.name||'Mon CRM')}, ${x.jobs.length} candidature${x.jobs.length>1?'s':''}`,d=new Date(other.rev).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+ $('dlg').innerHTML=`<h2 id="dt">Quel CRM voulez-vous garder ?</h2><p>Votre compte et ce navigateur contiennent deux versions différentes. L'autre version sera effacée.</p><div class="pick"><button data-keep="compte" id="kc"><span><strong>Celui de mon compte</strong><small>${n(other.o)}, enregistré le ${d}</small></span></button><button data-keep="ici" id="ki"><span><strong>Celui de ce navigateur</strong><small>${n(S)}</small></span></button></div>`;$('dlg').showModal()}
+function keep(w){const x=other;$('dlg').close();if(!x)return;if(w=='compte'){take2(x.o,x.rev);toast('CRM de votre compte ouvert.')}else{other=null;hold=false;M={uid:U.id,rev:x.rev,dirty:1};last='';cloud();draw()}}
+$('dlg').addEventListener('cancel',e=>{if(other&&$('kc'))e.preventDefault()});$('dlg').addEventListener('close',()=>setTimeout(choose,0));
+
+/* formulaires */
+const ACT={up:'Créer mon compte',in:'Se connecter',lost:'Recevoir le lien',del:'Supprimer mon compte'};
+const passF=(l,a,s='')=>`<div><label for="a-pass">${l}</label><div class="pw"><input id="a-pass" type="password" autocomplete="${a}" maxlength="200"><button type="button" class="bare" data-pwsee>Afficher</button></div>${s}<p class="err" id="a-pass-e" hidden></p></div>`;
+const formMsg='<div class="warn" id="a-msg" role="alert" style="margin:0" hidden></div>';
+function accForm(m,mail=$('a-mail')?.value||kept){kept='';const T={up:'Créer un compte',in:'Se connecter',lost:'Mot de passe oublié'}[m],P={up:'Votre CRM sera enregistré et vous le retrouverez sur tous vos appareils.',in:'Retrouvez votre CRM là où vous l\'avez laissé.',lost:'Indiquez l\'adresse de votre compte. Vous recevrez un lien pour choisir un nouveau mot de passe.'}[m];
+ $('dlg').innerHTML=`<form class="form" data-acc="${m}" novalidate><h2 id="dt" style="margin:0">${T}</h2><p>${P}</p>${formMsg}<div><label for="a-mail">Adresse mail<input id="a-mail" type="email" autocomplete="email" maxlength="200" value="${esc(mail)}"></label><p class="err" id="a-mail-e" hidden></p></div>${m=='up'?passF('Mot de passe','new-password','<small>8 caractères au moins.</small>')+'<div><label for="a-ok" class="tick"><input type="checkbox" id="a-ok"><span>J\'ai 15 ans ou plus et j\'accepte les conditions d\'utilisation.</span></label><p class="err" id="a-ok-e" hidden></p></div><div class="row"><button type="button" class="bare" data-legal="conditions" data-from="up">Lire les conditions</button><button type="button" class="bare" data-legal="confidentialite" data-from="up">Confidentialité</button></div>':m=='in'?passF('Mot de passe','current-password'):''}<div class="row end"><button type="button" data-close>Annuler</button><button class="go" id="a-go">${ACT[m]}</button></div><div class="row">${m=='in'?'<button type="button" class="bare" data-acc="up">Créer un compte</button><button type="button" class="bare" data-acc="lost">Mot de passe oublié ?</button>':`<button type="button" class="bare" data-acc="in">${m=='up'?'J\'ai déjà un compte':'Retour à la connexion'}</button>`}</div></form>`;
+ if(!$('dlg').open)$('dlg').showModal();$(mail&&$('a-pass')?'a-pass':'a-mail').focus()}
+const say=(t,ok)=>{const e=$('a-msg');if(!e)return toast(t);e.textContent=t;e.hidden=!t;e.style.background=ok?'var(--sel)':''};
+const WHY=(e,m)=>e?.net?'La connexion au service a échoué. Vérifiez votre accès à Internet et réessayez.':{EMAIL_EXISTS:'Un compte existe déjà avec cette adresse. Connectez-vous, ou demandez un nouveau mot de passe.',INVALID_LOGIN_CREDENTIALS:m=='del'?'Ce mot de passe ne correspond pas à votre compte.':'L\'adresse ou le mot de passe ne correspond pas. Vérifiez-les, ou demandez un nouveau mot de passe.',INVALID_EMAIL:'Écrivez une adresse complète, comme nom@exemple.fr.',MISSING_EMAIL:'Indiquez votre adresse mail.',WEAK_PASSWORD:'Choisissez un mot de passe plus long.',PASSWORD_DOES_NOT_MEET_REQUIREMENTS:'Choisissez un mot de passe plus long.',USER_DISABLED:'Ce compte est désactivé.',TOO_MANY_ATTEMPTS_TRY_LATER:'Trop d\'essais. Attendez quelques minutes et recommencez.',RESET_PASSWORD_EXCEED_LIMIT:'Trop de demandes pour le moment. Réessayez plus tard.'}[String(e?.code)]||'L\'opération n\'a pas abouti. Réessayez dans un instant.';
+async function auth(m,f){const go=$('a-go');if(go.dataset.busy)return;say('');if(!check(m=='del'?['a-pass']:m=='lost'?['a-mail']:['a-mail','a-pass']))return;
+ const mail=$('a-mail')?.value.trim()||U?.mail,pw=$('a-pass')?.value;
+ if(m!='del'&&!/^\S+@\S+\.\S+$/.test(mail)){bad('a-mail','Écrivez une adresse complète, comme nom@exemple.fr.');$('a-mail').focus();return}
+ if(m=='up'&&pw.length<8){bad('a-pass','Choisissez au moins 8 caractères.');$('a-pass').focus();return}
+ if(m=='up'&&!$('a-ok').checked){bad('a-ok','Cochez cette case pour créer un compte.');$('a-ok').focus();return}
+ go.dataset.busy=1;go.textContent='Un instant…';
+ try{
+  if(m=='lost'){await idp('sendOobCode',{requestType:'PASSWORD_RESET',email:mail,...backTo()}).catch(e=>{if(e?.code!='EMAIL_NOT_FOUND')throw e});if($('dlg').contains(f)){say('Si un compte existe avec cette adresse, le lien vient de partir. Regardez aussi dans les courriers indésirables.',1)}return}
+  const r=await idp(m=='up'?'signUp':'signInWithPassword',{email:mail,password:pw,returnSecureToken:true});
+  if(m=='del'){clearTimeout(timer);hold=true;await sending;tok=r.idToken;exp=Date.now()+r.expiresIn*1000;try{await doc1('',{method:'DELETE'});await idp('delete',{idToken:r.idToken})}catch(e){hold=false;M.rev='';M.dirty=1;saveM();throw e}leave2();toast('Votre compte et ses données sont supprimés.');return}
+  setU(r,mail);const mine=M.uid==U.id;M=mine?{...M,dirty:M.dirty||last!=pack()?1:0}:{uid:U.id,rev:'',dirty:1};saveM();hold=true;setState('wait');$('dlg').close();draw();
+  if(m=='up'){idp('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:tok,...backTo()}).catch(()=>{});toast('Compte créé. Un mail de confirmation vous attend.')}else toast('Vous êtes connecté·e.');
+  await pull();who()}
+ catch(e){if($('dlg').contains(f))say(WHY(e,m));else toast(WHY(e,m))}
+ finally{delete go.dataset.busy;go.textContent=ACT[m]}}
+/* après une déconnexion, rien ne reste sur cet ordinateur */
+function leave2(){drop();M={};other=null;last='';store('bmc-sync');S=fresh();G={};R=null;q='';if($('dlg').open)$('dlg').close();setState('ok');draw()}
+async function logout(sure){if(!sure&&M.dirty){toast('Enregistrement de vos derniers changements…');if(sending)await sending;const ok=!hold&&(!M.dirty||await send());if(!U)return;if(!ok||M.dirty){$('dlg').innerHTML='<h2 id="dt">Se déconnecter sans enregistrer ?</h2><p>Vos derniers changements ne sont pas encore dans votre compte. Ils seront perdus.</p><div class="row end" style="margin-top:20px"><button data-logout="1">Me déconnecter quand même</button><button class="go" data-close>Rester connecté·e</button></div>';if(!$('dlg').open)$('dlg').showModal();return}}
+ leave2();toast('Vous êtes déconnecté·e.')}
+function delForm(){$('dlg').innerHTML=`<form class="form" data-acc="del" novalidate><h2 id="dt" style="margin:0">Supprimer votre compte ?</h2><p>Votre compte ${esc(U.mail)} et tout votre CRM seront effacés, en ligne et dans ce navigateur. Vous ne pourrez pas les récupérer.</p>${formMsg}${passF('Votre mot de passe, pour confirmer','current-password')}<div class="row end"><button type="button" data-close>Garder mon compte</button><button class="go" id="a-go" style="background:var(--pink);color:var(--card)">${ACT.del}</button></div></form>`;$('dlg').showModal();$('a-pass').focus()}
+function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(JSON.parse(pack()),null,2)],{type:'application/json'}));a.download='mon-crm-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Vos données sont téléchargées.')}
+async function who(){const u=U;if(!u||u.ok)return;try{const r=await idp('lookup',{idToken:await token()});if(U==u&&r.users?.[0]?.emailVerified){u.ok=1;store('bmc-session',u);if(S.page=='reglages'&&!$('dlg').open)draw()}}catch{}}
+async function verify(b){b.disabled=true;try{await idp('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:await token(),...backTo()});toast('Mail de confirmation envoyé.')}catch(e){toast(WHY(e))}finally{b.disabled=false}}
+function account(){return !COMPTES?'':'<h2 style="margin-top:0">Compte</h2><div class="card form" style="max-width:560px">'+(U?`<div><p><strong>${esc(U.mail)}</strong></p><small data-sync role="status">${NOTE[state]}</small></div>${U.ok?'':'<div class="warn" style="margin:0;background:var(--sel)"><p>Confirmez votre adresse avec le lien reçu par mail. Il sert à récupérer votre compte.</p><button data-averif id="av" style="margin-top:10px">Renvoyer le mail</button></div>'}<div class="row"><button data-logout id="lo">Se déconnecter</button><button data-adown id="ad">Télécharger mes données</button></div><div class="row"><button class="bare" data-adel id="ax" style="color:var(--pink)">Supprimer mon compte</button></div>`:'<p>Créez un compte gratuit pour enregistrer votre CRM et le retrouver sur vos autres appareils.</p><div class="row"><button class="go" data-acc="up" id="ru">Créer un compte</button><button data-acc="in" id="ri">Se connecter</button></div><div class="row"><button class="bare" data-adown id="ad">Télécharger mes données</button></div>')+'</div>'}
+const LEGAL={
+confidentialite:['Confidentialité',()=>`<p>${RESP()} est responsable de vos données. Pour toute question : ${MAILTO()}.</p>
+<h3>Sans compte</h3><p>Votre CRM reste dans ce navigateur. Nous ne le recevons pas.</p>
+<h3>Avec un compte</h3><p>Nous enregistrons votre adresse mail et le contenu de votre CRM : candidatures, entreprises, contacts, notes, CV et brouillons. Votre mot de passe est géré par Google, sous une forme chiffrée. L'adresse et le mot de passe sont nécessaires pour créer un compte. Tout le reste est facultatif.</p>
+<h3>Pourquoi</h3><p>Ces données servent uniquement à vous rendre votre CRM sur vos appareils et à protéger votre compte. La base légale est l'exécution des conditions d'utilisation que vous acceptez. Vos données ne sont ni vendues, ni utilisées pour de la publicité.</p>
+<h3>Qui les reçoit</h3><ul><li>Google (Firebase) héberge les comptes et les CRM. Vos données peuvent être traitées hors de l'Union européenne. Votre adresse, votre mot de passe et votre adresse IP de connexion le sont toujours aux États-Unis. Ces transferts sont encadrés par les clauses contractuelles types de l'Union européenne.</li><li>GitHub héberge les pages du site et enregistre l'adresse IP des visiteurs pour la sécurité, aux États-Unis.</li><li>L'annuaire des entreprises de l'État reçoit vos critères quand vous lancez une recherche.</li>${RELAIS?'<li>Cloudflare reçoit votre CV et l\'offre quand vous demandez une rédaction à l\'IA.</li>':''}</ul>
+<h3>Combien de temps</h3><p>Vos données sont gardées tant que votre compte existe. Quand vous le supprimez, votre CRM est effacé et Google retire les données de connexion de ses systèmes en 180 jours au plus. Google garde les adresses IP de connexion quelques semaines.</p>
+<h3>Vos droits</h3><p>Vous pouvez consulter et corriger vos données dans votre CRM, les télécharger ou supprimer votre compte dans Réglages. Vous pouvez aussi demander l'accès, la rectification, l'effacement, la limitation ou la portabilité de vos données par mail. Si la réponse ne vous convient pas, vous pouvez adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">CNIL</a>.</p>
+<h3>Vos contacts</h3><p>N'enregistrez sur les recruteurs et les autres personnes que ce qui sert à votre recherche. Si l'une d'elles vous le demande, supprimez sa fiche.</p>
+<h3>Cookies</h3><p>Le site ne dépose aucun cookie publicitaire et ne mesure pas votre navigation. Il garde dans ce navigateur votre CRM, votre choix d'apparence et votre connexion. C'est nécessaire à son fonctionnement, il n'y a donc pas de bandeau à accepter.</p>`],
+conditions:['Conditions d\'utilisation',()=>`<h3>Le service</h3><p>Build My CRM est un prototype gratuit. Il aide à construire un CRM pour suivre une recherche d'emploi, de stage ou d'alternance. Rien n'est à payer, il n'y a donc ni achat ni remboursement.</p>
+<h3>Votre compte</h3><p>Il faut avoir 15 ans ou plus pour créer un compte. Utilisez votre propre adresse mail et gardez votre mot de passe pour vous. Vous pouvez supprimer votre compte à tout moment dans Réglages.</p>
+<h3>Vos contenus</h3><p>Ce que vous écrivez vous appartient. Nous l'hébergeons seulement pour vous le rendre. N'enregistrez rien d'illégal, ni de données sensibles sur d'autres personnes, comme leur santé ou leurs opinions.</p>
+<h3>Vos documents</h3><p>Les modèles et les textes proposés sont une aide. Relisez-les et vérifiez-les avant de les envoyer. Le site ne garantit ni réponse, ni entretien, ni embauche.</p>
+<h3>L'annuaire</h3><p>Les entreprises viennent de l'annuaire officiel de l'État. Une entreprise affichée ne recrute pas forcément.</p>
+<h3>Disponibilité</h3><p>Le prototype peut changer, s'interrompre ou s'arrêter. Téléchargez régulièrement vos données depuis Réglages. Si le service s'arrête, les personnes qui ont un compte seront prévenues par mail pour pouvoir les récupérer.</p>
+<h3>Règles applicables</h3><p>Ces conditions suivent le droit français. Elles ne retirent aucun des droits que la loi vous donne. Si elles changent, la date en bas de page est mise à jour.</p>`],
+mentions:['Mentions légales',()=>`<h3>Éditeur</h3><p>${EDITEUR?`Site publié à titre non professionnel par ${esc(EDITEUR)}.`:'Site publié à titre non professionnel par une personne qui souhaite rester anonyme, comme le permet l\'article 1-1 de la loi du 21 juin 2004 pour la confiance dans l\'économie numérique.'} Contact : ${MAILTO()}.</p>
+<h3>Hébergeur du site</h3><p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+<h3>Contenus</h3><p>Les icônes et les textes ont été créés pour ce site. Les entreprises et les personnes d'exemple sont fictives. L'annuaire vient de l'<a href="https://www.data.gouv.fr/dataservices/api-recherche-dentreprises" target="_blank" rel="noopener">API Recherche d'entreprises</a> de l'État.</p>
+<h3>Accessibilité</h3><p>Le site n'a pas fait l'objet d'un audit officiel. Si une page vous pose problème, écrivez à l'adresse de contact.</p>`]};
+const RESP=()=>EDITEUR?esc(EDITEUR):'<strong>[nom à compléter]</strong>',MAILTO=()=>CONTACT?`<a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>`:'<strong>[adresse de contact à compléter]</strong>';
+const legalLinks=()=>!COMPTES?'':'<nav class="legal" aria-label="Informations légales">'+Object.entries(LEGAL).map(([k,v])=>`<button class="bare" data-legal="${k}">${v[0]}</button>`).join('')+'</nav>';
+function legal(k,from){kept=$('a-mail')?.value||kept;$('dlg').innerHTML=`<div class="txt"><h2 id="dt" tabindex="-1">${LEGAL[k][0]}</h2>${LEGAL[k][1]()}<small style="margin-top:16px">Mis à jour le ${MAJ}.</small></div><div class="row end" style="margin-top:20px"><span></span>${from?'<button class="go" data-acc="up">Retour à l\'inscription</button>':'<button class="go" data-close>Fermer</button>'}</div>`;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;$('dt').focus({preventScroll:true})}
+
+/* ouverture de la page */
+function begin(){if(!COMPTES)return;U=stored('bmc-session');M=stored('bmc-sync')||{};if(!U?.rt)U=null;if(!U)return;if(M.uid!=U.id)M={uid:U.id,rev:'',dirty:1};if(!M.dirty)last=pack();hold=true;setState('wait');pull().then(who)}
+/* un changement fait avant la fin de la première lecture compte comme non enregistré */
+['input','change','submit','drop'].forEach(t=>document.addEventListener(t,e=>{if(U&&hold&&!other&&!e.target.closest?.('#dlg form[data-acc]')){M.dirty=1;saveM()}},true));
+document.addEventListener('visibilitychange',()=>{if(!U)return;if(document.hidden){if(timer&&M.dirty)send()}else if(Date.now()-checked>15000&&!$('dlg').open&&!inB()&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)&&!document.activeElement?.isContentEditable){pull();who()}});
+addEventListener('online',()=>{if(U&&state=='off')pull()});
+addEventListener('storage',e=>{if(e.key=='bmc-session'&&(stored('bmc-session')?.id||'')!=(U?.id||''))location.reload()});
+const boot=d=>{load();if(d?.S)S=d.S;q=d?.q||'';begin();draw();if(d?.f){sheet(d.f.t,d.f.id);d.f.v.forEach(([i,v])=>{if($(i))$(i).value=v})}};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script></body></html>
