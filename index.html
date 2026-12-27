@@ -457,8 +457,8 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>{const f=$('dlg').open&&$('dlg'
 /* ---------- compte : connexion et copie du CRM en ligne (Firebase, sans bibliothèque) ----------
    La clé est publique : ce sont les règles Firestore (firestore.rules) qui protègent les données. */
 const FB={key:'AIzaSyBpXM4SfgWRP9Jcq2XCONi31I1ScQKFqCo',db:'https://firestore.googleapis.com/v1/projects/build-my-crm/databases/(default)/documents/crm/'};
-/* affichés dans les pages légales, à remplir avant la mise en ligne */
-const EDITEUR='',CONTACT='',MAJ='27 décembre 2026';let kept='';
+/* affichés dans les pages légales */
+const EDITEUR='Mathilde Poirier',CONTACT='contact.buildmycrm@gmail.com',MAJ='27 décembre 2026';let kept='';
 /* tant que le nom et le contact manquent, les comptes n'apparaissent qu'avec le lien d'essai (…/?essai) */
 const COMPTES=LIVE&&(!!(EDITEUR&&CONTACT)||(()=>{try{if(new URLSearchParams(location.search).has('essai'))localStorage.setItem('bmc-essai','1');return localStorage.getItem('bmc-essai')=='1'}catch{return false}})());
 const NOTE={ok:'Enregistré dans votre compte',wait:'Enregistrement…',off:'Pas de connexion. Vos changements sont gardés ici.',pick:'Deux versions : choix à faire',big:'CRM trop volumineux pour le compte'};
