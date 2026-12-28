@@ -4,6 +4,11 @@
 <meta name="description" content="Construisez votre propre CRM pour suivre votre recherche de stage, d'alternance ou d'emploi.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* ancienne adresse : renvoi vers la nouvelle, sauf si un CRM n'est pas encore enregistré dans un compte */
+if(location.hostname=='mathildechoisi-web.github.io'){let o,m;try{o=JSON.parse(localStorage.getItem('bmc-2'));m=JSON.parse(localStorage.getItem('bmc-sync'))}catch{}
+if(!(o?.made||o?.draft)||(m?.uid&&!m.dirty))location.replace('https://crmyself.pages.dev/'+location.search+location.hash)}
+</script>
 <style>
 :root{color-scheme:light;--l0:#fff;--l1:#fff;--l2:#fff0e8;--l3:#35142b;--l4:#75505f;--l5:#f3d9cd;--l6:#a07a83;--l7:#a11b48;--l8:#b3204d;--l9:#ffe3dc;--l10:#a23a00;--l11:#ffeddd;--l12:#15734a;--l13:#d6336c;--l14:#fff;--on:#fff;--hero:#ffd0ad;--sun:#fff1c9;--h1:#ff9f80;--h2:#e4596c;--h3:#8f2450;--s0:#626a7a;--s1:#2f55c7;--s2:#985000;--s3:#15734a;--s4:#a8324c;--s5:#6a4fa0}
 :root[data-look=dark]{color-scheme:dark;--l0:#21101d;--l1:#2e1828;--l2:#3f2437;--l3:#fdeaf0;--l4:#d3aebb;--l5:#4d2c42;--l6:#98697f;--l7:#ffb3c1;--l8:#ff9db0;--l9:#5a2540;--l10:#ffb27d;--l11:#4d2a1c;--l12:#86dbae;--l13:#ff9db0;--l14:#6b3551;--on:#35142b;--hero:#4b1d3c;--sun:#ffc99a;--h1:#8a2f50;--h2:#652046;--h3:#3d1430;--s0:#b3b8c6;--s1:#9db9ff;--s2:#f5b85c;--s3:#7bdcab;--s4:#ff9fb2;--s5:#cbb5f5}
