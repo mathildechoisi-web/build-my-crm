@@ -799,7 +799,7 @@ const setState=s=>{state=s;document.querySelectorAll('[data-sync]').forEach(x=>x
 const store=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch{}},stored=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const saveM=()=>store('bmc-sync',M);
 /* ce qui part en ligne : le CRM, sans la position à l'écran ni la maquette en cours */
-const LOCAL=['page','tab','view','draft','step','mail','dir','find','busy','vus'],pack=()=>JSON.stringify(S,(k,v)=>LOCAL.includes(k)?undefined:v);
+const LOCAL=['page','tab','view','draft','step','mail','dir','find','busy','vus'],pack=()=>JSON.stringify(S,function(k,v){return k=='busy'||this===S&&LOCAL.includes(k)?undefined:v});
 const call=async(url,o={})=>{let r;try{r=await fetch(url,{signal:AbortSignal.timeout(20000),...o})}catch{throw{net:1}}const j=await r.json().catch(()=>({}));if(!r.ok)throw{status:r.status,code:String(j.error?.message||'').split(' ')[0],err:j.error?.status};return j};
 const idp=(m,b)=>call(`https://identitytoolkit.googleapis.com/v1/accounts:${m}?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-Locale':'fr'},body:JSON.stringify(b)});
 const backTo=()=>location.protocol=='https:'?{continueUrl:location.origin+location.pathname}:{};
